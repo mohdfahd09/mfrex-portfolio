@@ -14,11 +14,41 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none
 .skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--blue);padding:8px 16px}.skip:focus{top:12px}
 
 /* Command bar */
-.bar{position:fixed;z-index:100;top:14px;left:var(--gutter);right:var(--gutter);min-height:64px;display:flex;align-items:center;gap:20px;padding:8px 10px 8px 20px;background:rgba(11,22,40,.82);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(192,199,209,.2);border-top-color:rgba(192,199,209,.42);border-radius:4px;box-shadow:0 18px 44px rgba(2,8,20,.45)}
+.bar{position:fixed;z-index:100;top:14px;left:var(--gutter);right:var(--gutter);min-height:64px;display:flex;align-items:center;gap:20px;padding:8px 10px 8px 20px;background:rgba(11,22,40,.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(192,199,209,.2);border-top-color:rgba(192,199,209,.45);border-radius:4px;box-shadow:0 18px 44px rgba(2,8,20,.45)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 21px/1 var(--display);letter-spacing:.24em;margin-right:auto;min-height:44px}
 .brand svg{height:48px;width:auto;flex:none}
-.tab{position:relative;padding:10px 17px;font:500 15px/1.3 var(--display);letter-spacing:.02em;color:#fff;background:var(--blue);clip-path:var(--cut);white-space:nowrap}
-.back{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(192,199,209,.24);border-radius:3px;color:var(--silver);text-decoration:none;font:500 14px var(--display);white-space:nowrap;transition:border-color .2s,color .2s}.back:hover{color:#fff;border-color:var(--blue-hi)}
+/* UX-01B unified header (same rules as the homepage header) */
+@media(min-width:1241px){.bar{left:max(24px,calc((100vw - 1560px)/2));right:max(24px,calc((100vw - 1560px)/2))}}
+.links{position:relative;display:flex;gap:2px}
+.links>a,.ddbtn{position:relative;z-index:1;text-decoration:none;padding:10px 17px;font:500 15px/1.3 var(--display);letter-spacing:.02em;color:var(--silver);white-space:nowrap;transition:color .2s}
+.links>a:hover,.links>a[aria-current=page],.ddbtn:hover,.ddbtn[aria-current=page],.ddbtn[aria-expanded=true]{color:#fff}
+.marker{position:absolute;left:0;top:0;width:0;height:0;background:var(--blue);clip-path:var(--cut);box-shadow:0 0 24px rgba(37,99,235,.6)}
+.marker.ready{transition:transform .5s var(--ease),width .5s var(--ease)}
+.dd{display:contents}
+.ddbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ddbtn svg{width:10px;height:10px;flex:none;transition:transform .2s}
+.ddbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddmenu{position:absolute;z-index:5;left:0;top:100%;min-width:232px;margin:0;padding:6px;list-style:none;background:rgba(11,22,40,.97);border:1px solid rgba(192,199,209,.28);border-top-color:rgba(192,199,209,.45);border-radius:4px;box-shadow:0 18px 44px rgba(2,8,20,.55)}
+.ddmenu a{display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font:500 15px/1.3 var(--display);letter-spacing:.02em;color:var(--silver);white-space:nowrap}
+.ddmenu a:hover,.ddmenu a[aria-current=page]{color:#fff;background:rgba(37,99,235,.3)}
+.tools{display:flex;gap:8px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid rgba(192,199,209,.24);border-radius:3px;color:var(--silver);transition:border-color .2s,color .2s}
+.search:hover{border-color:var(--blue-hi);color:#fff}
+.search svg{width:16px;height:16px}
+.search kbd{font:12px/1 var(--body);opacity:.8}
+.lang{display:flex;border:1px solid rgba(192,199,209,.24);border-radius:3px;padding:3px}
+.lang button{min-width:42px;min-height:36px;font:600 13px var(--display);letter-spacing:.06em;color:var(--silver)}
+.lang button[aria-pressed=true]{background:var(--silver);color:var(--navy)}
+/* Command palette */
+dialog{width:min(560px,calc(100vw - 32px));padding:0;margin-top:14vh;color:var(--white);background:#101F38;border:1px solid rgba(192,199,209,.35);box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:rgba(3,8,18,.66);backdrop-filter:blur(4px)}
+dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;border:0;border-bottom:1px solid rgba(192,199,209,.25);outline:0;font:inherit;font-size:17px;color:inherit}
+.results{list-style:none;margin:0;padding:6px;max-height:46vh;overflow:auto}
+.results button{width:100%;text-align:left;min-height:46px;padding:0 14px;font:500 16px var(--display)}
+.results button[aria-selected=true]{background:var(--blue)}
+.empty{padding:14px 20px;margin:0;color:var(--silver)}
+.hint{margin:0;padding:10px 20px;border-top:1px solid rgba(192,199,209,.2);font-size:12px;color:var(--silver)}
+[hidden]{display:none!important}
 
 .eyebrow{display:flex;align-items:center;gap:14px;font:600 13px/1.4 var(--display);letter-spacing:.2em;color:var(--blue-hi);text-transform:uppercase}
 .eyebrow:before{content:"";width:30px;height:8px;background:var(--blue);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);flex:none}
@@ -94,11 +124,15 @@ a.plink:hover{background:#3b76f0}a.plink:focus-visible{clip-path:none}
 
 /* Desktop: exactly one screen */
 @media(min-width:901px) and (min-height:640px){html,body{height:100%;overflow:hidden}.hero{height:100dvh;min-height:0}}
-@media(max-width:1240px){:root{--bar:136px;--gutter:16px}.bar{flex-wrap:wrap;gap:8px 16px}.links{order:3;width:100%;display:flex;border-top:1px solid rgba(192,199,209,.16);padding-top:6px}.links .tab{flex:1;text-align:center}}
+@media(max-width:1240px){:root{--bar:136px;--gutter:16px}.bar{flex-wrap:wrap;gap:8px 16px}.links{order:3;width:100%;justify-content:space-between;border-top:1px solid rgba(192,199,209,.16);padding-top:6px}.links>a,.ddbtn{flex:1;text-align:center;padding-inline:8px}}
 @media(min-width:901px) and (max-width:1240px){.copy{width:47%}}
 @media(min-width:1241px){.links{display:flex}}
 @media(max-width:900px){
- .bar{position:absolute;top:10px;left:10px;right:10px}.brand{font-size:18px;gap:9px}.brand svg{height:42px;width:auto}.back{padding:0 10px;font-size:13px}
+ .bar{position:absolute;top:10px;left:10px;right:10px}.brand{font-size:18px;gap:9px}.brand svg{height:42px;width:auto}:root{--bar:164px}.bar{padding:8px 10px;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .search kbd{display:none}
+ .search span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+ .search{position:relative;min-width:44px;justify-content:center}
+ .links{display:grid;grid-template-columns:repeat(3,1fr)}.links>a,.ddbtn{font-size:14px;padding:10px 4px}
  .hero{display:block;min-height:0;padding:0 0 22px}
  .stage{position:relative;inset:auto;height:min(30svh,250px);margin-top:var(--bar)}
  .stage:after{background:linear-gradient(180deg,rgba(11,22,40,.6),rgba(11,22,40,0) 25%,rgba(11,22,40,0) 65%,var(--navy))}
@@ -116,74 +150,108 @@ a.plink:hover{background:#3b76f0}a.plink:focus-visible{clip-path:none}
  .mini{grid-template-columns:1fr;gap:14px;margin-top:24px}.mini:before{top:11px;bottom:11px;left:11px;right:auto;width:1px;height:auto;background:linear-gradient(var(--blue),rgba(37,99,235,.2));transform:scaleY(0);transform-origin:top;animation-name:drawy}
  @keyframes drawy{to{transform:scaleY(1)}}
  .mini li{padding:0 0 0 40px;min-height:24px}.mini b{position:absolute;left:0;top:0}.mini h3{margin:0 0 2px}}
-.back .bm{display:none}
-@media(max-width:420px){.back{padding:0 12px;border-color:var(--blue-hi);background:rgba(37,99,235,.2);color:#fff;font-weight:600}.back .bd{display:none}.back .bm{display:inline}}
+@media(max-width:600px){.bar{top:8px;padding:6px 8px;gap:4px 12px}.links{gap:0;padding-top:2px}.links>a,.ddbtn{padding:11px 4px}.lang button{position:relative;min-width:44px}.lang button::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.mini:before{transform:none}.node:hover .disc,.node:hover .anchor{transform:none}.stem i{display:none}.anchor{transform:translate(-50%,-50%)!important}}
 </style></head><body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-en="Skip to content" data-bm="Terus ke kandungan">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="440 233 655 377"><path fill="#fff" d="M440 326 564 233V488L440 585ZM968 233 1095 326V586L968 490ZM865 438 947 500V610L788 496Z"/><path fill="#C0C7D1" d="M784 349 947 233V337L848 410ZM585 500 667 436 742 491 585 604Z"/><path fill="#2563EB" d="M585 233 844 422 766 480 585 345Z"/></symbol></svg>
 
-<header><nav class="bar" aria-label="Main navigation">
- <a class="brand" href="#top" aria-label="MFREX home"><!-- Approved E2 Signature Luxury Clean Edition logo (01_LOGO/03_FINAL), vector paths unchanged --><svg class="brandlogo" viewBox="336 193 867 619" role="img" aria-label="MFREX"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DFE5EE"/></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6DCE6"/><stop offset="1" stop-color="#A7B1C0"/></linearGradient><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78F2"/><stop offset="1" stop-color="#1F4FD6"/></linearGradient></defs><path fill="url(#bw)" d="M440 326 564 233V488L440 585ZM968 233 1095 326V586L968 490ZM865 438 947 500V610L788 496Z"/><path fill="url(#bs)" d="M784 349 947 233V337L848 410ZM585 500 667 436 742 491 585 604Z"/><path fill="url(#bb)" d="M585 233 844 422 766 480 585 345Z"/><path fill="url(#bw)" fill-rule="evenodd" d="M376 661L406 661L453 718.8L500 661L530 661L530 772L500 772L500 706L462.5 752L443.5 752L406 706L406 772L376 772ZM577 661L683 661L683 687L608 687L608 705L661 705L661 731L608 731L608 772L577 772ZM722 661L805.5 661C817.27 661 842 675.44 842 688.5L842 708.5C842 716.25 827.91 729.9 819.5 732L819 735L844 771L832 772L810 772L787 736L752 736L752 772L722 772ZM888 661L993 661L993 687L918 687L918 704L970 704L970 729L918 729L918 746L993 746L993 772L888 772ZM1024 661L1063 661L1093.5 693.5L1124 661L1163 661L1113 715.1L1163 772L1126 772L1093.5 736.8L1061 772L1024 772L1074 715.1ZM752 687L752 710L802.5 710C805.57 710 813 703.44 813 700.5L813 696.5C813 693.1 805.45 687 802.5 687L752 687Z"/></svg></a>
- <div class="links"><span class="tab" aria-current="page">Playground</span></div>
- <a class="back" href="https://www.mfrex.my/"><span class="bd">MFREX ↗</span><span class="bm">← Home</span></a>
+<header><nav class="bar" aria-label="Main navigation" data-lab-en="Main navigation" data-lab-bm="Navigasi utama">
+ <a class="brand" href="../index.html#home" aria-label="MFREX home" data-lab-en="MFREX home" data-lab-bm="MFREX laman utama"><!-- Approved E2 Signature Luxury Clean Edition logo (01_LOGO/03_FINAL), vector paths unchanged --><svg class="brandlogo" viewBox="336 193 867 619" role="img" aria-label="MFREX"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DFE5EE"/></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6DCE6"/><stop offset="1" stop-color="#A7B1C0"/></linearGradient><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78F2"/><stop offset="1" stop-color="#1F4FD6"/></linearGradient></defs><path fill="url(#bw)" d="M440 326 564 233V488L440 585ZM968 233 1095 326V586L968 490ZM865 438 947 500V610L788 496Z"/><path fill="url(#bs)" d="M784 349 947 233V337L848 410ZM585 500 667 436 742 491 585 604Z"/><path fill="url(#bb)" d="M585 233 844 422 766 480 585 345Z"/><path fill="url(#bw)" fill-rule="evenodd" d="M376 661L406 661L453 718.8L500 661L530 661L530 772L500 772L500 706L462.5 752L443.5 752L406 706L406 772L376 772ZM577 661L683 661L683 687L608 687L608 705L661 705L661 731L608 731L608 772L577 772ZM722 661L805.5 661C817.27 661 842 675.44 842 688.5L842 708.5C842 716.25 827.91 729.9 819.5 732L819 735L844 771L832 772L810 772L787 736L752 736L752 772L722 772ZM888 661L993 661L993 687L918 687L918 704L970 704L970 729L918 729L918 746L993 746L993 772L888 772ZM1024 661L1063 661L1093.5 693.5L1124 661L1163 661L1113 715.1L1163 772L1126 772L1093.5 736.8L1061 772L1024 772L1074 715.1ZM752 687L752 710L802.5 710C805.57 710 813 703.44 813 700.5L813 696.5C813 693.1 805.45 687 802.5 687L752 687Z"/></svg></a>
+ <div class="links">
+  <span class="marker" aria-hidden="true"></span>
+  <a href="../index.html#home" data-en="Home" data-bm="Utama">Home</a>
+  <a href="../index.html#about" data-en="About" data-bm="Tentang">About</a>
+  <a href="../index.html#technology" data-en="Technology" data-bm="Teknologi">Technology</a>
+  <div class="dd">
+   <button type="button" class="ddbtn" id="ddbtn" data-hash="#products" aria-expanded="false" aria-controls="ddmenu" aria-current="page"><span data-en="Products" data-bm="Produk">Products</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+   <ul class="ddmenu" id="ddmenu" hidden>
+    <li><a href="../index.html#products" data-en="Products Overview" data-bm="Gambaran Produk">Products Overview</a></li>
+    <li><a href="index.html" aria-current="page" data-en="Innovation Playground" data-bm="Innovation Playground">Innovation Playground</a></li>
+   </ul>
+  </div>
+  <a href="../index.html#spatial" data-en="Spatial" data-bm="Spatial">Spatial</a>
+  <a href="../index.html#innovation" data-en="Innovation" data-bm="Inovasi">Innovation</a>
+ </div>
+ <div class="tools">
+  <button type="button" class="search" id="open" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg>
+   <span data-en="Search" data-bm="Cari">Search</span><kbd>Ctrl K</kbd>
+  </button>
+  <div class="lang" role="group" aria-label="Language" data-lab-en="Language" data-lab-bm="Bahasa">
+   <button type="button" id="en" lang="en" aria-pressed="true">EN</button>
+   <button type="button" id="bm" lang="ms" aria-pressed="false">BM</button>
+  </div>
+ </div>
 </nav></header>
 
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
- <div class="stage"><canvas id="terrain" role="img" aria-label="Animated wireframe terrain with three project nodes"></canvas></div>
+ <div class="stage"><canvas id="terrain" role="img" aria-label="Animated wireframe terrain with three project nodes" data-lab-en="Animated wireframe terrain with three project nodes" data-lab-bm="Rupa bumi wireframe beranimasi dengan tiga nod projek"></canvas></div>
  <div class="copy">
-  <div class="eyebrow">Innovation Playground</div>
-  <h1>Where ideas become experiments.</h1>
-  <p class="lead">A space to explore engineering ideas, interactive prototypes and future technology experiences. Designed for curiosity, built with precision.</p>
-  <ol class="mini" aria-label="Methodology">
-   <li><b>01</b><h3>Start small</h3><p>One focused question, one narrow prototype.</p></li>
-   <li><b>02</b><h3>Demonstrate safely</h3><p>Synthetic data only. No operational systems connected.</p></li>
-   <li><b>03</b><h3>Learn</h3><p>Feedback guides future improvements.</p></li>
-   <li><b>04</b><h3>Develop with purpose</h3><p>Only proven ideas move forward.</p></li>
+  <div class="eyebrow" data-en="Innovation Playground" data-bm="Innovation Playground">Innovation Playground</div>
+  <h1 data-en="Where ideas become experiments." data-bm="Tempat idea menjadi eksperimen.">Where ideas become experiments.</h1>
+  <p class="lead" data-en="A space to explore engineering ideas, interactive prototypes and future technology experiences. Designed for curiosity, built with precision." data-bm="Ruang untuk meneroka idea kejuruteraan, prototaip interaktif dan pengalaman teknologi masa depan. Direka untuk memupuk rasa ingin tahu, dibina dengan ketepatan.">A space to explore engineering ideas, interactive prototypes and future technology experiences. Designed for curiosity, built with precision.</p>
+  <ol class="mini" aria-label="Methodology" data-lab-en="Methodology" data-lab-bm="Metodologi">
+   <li><b>01</b><h3 data-en="Start small" data-bm="Mulakan kecil">Start small</h3><p data-en="One focused question, one narrow prototype." data-bm="Satu persoalan yang fokus, satu prototaip yang terhad.">One focused question, one narrow prototype.</p></li>
+   <li><b>02</b><h3 data-en="Demonstrate safely" data-bm="Tunjuk dengan selamat">Demonstrate safely</h3><p data-en="Synthetic data only. No operational systems connected." data-bm="Data sintetik sahaja. Tiada sistem yang sedang beroperasi disambungkan.">Synthetic data only. No operational systems connected.</p></li>
+   <li><b>03</b><h3 data-en="Learn" data-bm="Belajar">Learn</h3><p data-en="Feedback guides future improvements." data-bm="Maklum balas memandu penambahbaikan seterusnya.">Feedback guides future improvements.</p></li>
+   <li><b>04</b><h3 data-en="Develop with purpose" data-bm="Bangunkan dengan tujuan">Develop with purpose</h3><p data-en="Only proven ideas move forward." data-bm="Hanya idea yang terbukti diteruskan.">Only proven ideas move forward.</p></li>
   </ol>
  </div>
- <div class="units" role="group" aria-label="Projects">
+ <div class="units" role="group" aria-label="Projects" data-lab-en="Projects" data-lab-bm="Projek">
   <button class="node" data-project="docklink" style="--len:8vh;--rs:.8;--dl:0s;left:60%;top:30%;--pos:14% 55%" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel">
-   <span class="stem" aria-hidden="true"><i></i></span><span class="anchor" aria-hidden="true"><i></i></span><span class="disc"><picture><source type="image/webp" srcset="assets/webp/docklink_640.webp"><img src="assets/docklink_640.jpg" width="640" height="427" alt="AI-generated concept artwork: a supply vessel at a night berth beside port cranes"></picture></span><span class="name">DocKLinK Demo Lite</span></button>
+   <span class="stem" aria-hidden="true"><i></i></span><span class="anchor" aria-hidden="true"><i></i></span><span class="disc"><picture><source type="image/webp" srcset="assets/webp/docklink_640.webp"><img src="assets/docklink_640.jpg" width="640" height="427" alt="AI-generated concept artwork: a supply vessel at a night berth beside port cranes" data-alt-en="AI-generated concept artwork: a supply vessel at a night berth beside port cranes" data-alt-bm="Karya seni konsep janaan AI: kapal bekalan di dermaga pada waktu malam bersebelahan kren pelabuhan"></picture></span><span class="name">DocKLinK Demo Lite</span></button>
   <button class="node" data-project="showcase" style="--len:9vh;--rs:.9;--dl:1.1s;left:84%;top:50%;--pos:50% 50%" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel">
-   <span class="stem" aria-hidden="true"><i></i></span><span class="anchor" aria-hidden="true"><i></i></span><span class="disc"><picture><source type="image/webp" srcset="assets/webp/showcase_640.webp"><img src="assets/showcase_640.jpg" width="640" height="427" alt="AI-generated concept artwork: an exploded mechanical assembly with data-visualisation panels"></picture></span><span class="name">Project Showcase</span></button>
+   <span class="stem" aria-hidden="true"><i></i></span><span class="anchor" aria-hidden="true"><i></i></span><span class="disc"><picture><source type="image/webp" srcset="assets/webp/showcase_640.webp"><img src="assets/showcase_640.jpg" width="640" height="427" alt="AI-generated concept artwork: an exploded mechanical assembly with data-visualisation panels" data-alt-en="AI-generated concept artwork: an exploded mechanical assembly with data-visualisation panels" data-alt-bm="Karya seni konsep janaan AI: pemasangan mekanikal terurai dengan panel visualisasi data"></picture></span><span class="name">Project Showcase</span></button>
   <button class="node" data-project="lab" style="--len:10vh;--rs:1;--dl:2.2s;left:66%;top:68%;--pos:42% 55%" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel">
-   <span class="stem" aria-hidden="true"><i></i></span><span class="anchor" aria-hidden="true"><i></i></span><span class="disc"><picture><source type="image/webp" srcset="assets/webp/lab_640.webp"><img src="assets/lab_640.jpg" width="640" height="427" alt="AI-generated concept artwork: a holographic spatial model above a prototype device in a dark laboratory"></picture></span><span class="name">Innovation Lab</span></button>
+   <span class="stem" aria-hidden="true"><i></i></span><span class="anchor" aria-hidden="true"><i></i></span><span class="disc"><picture><source type="image/webp" srcset="assets/webp/lab_640.webp"><img src="assets/lab_640.jpg" width="640" height="427" alt="AI-generated concept artwork: a holographic spatial model above a prototype device in a dark laboratory" data-alt-en="AI-generated concept artwork: a holographic spatial model above a prototype device in a dark laboratory" data-alt-bm="Karya seni konsep janaan AI: model spatial holografik di atas peranti prototaip dalam makmal yang gelap"></picture></span><span class="name">Innovation Lab</span></button>
  </div>
- <footer class="legal"><span class="l1"><b>MFREX © 2026</b><br>INDEPENDENT TECHNOLOGY PORTFOLIO</span><span class="l2">Exploring ideas through technology, creativity and innovation.</span></footer>
+ <footer class="legal"><span class="l1"><b>MFREX © 2026</b><br><span data-en="INDEPENDENT TECHNOLOGY PORTFOLIO" data-bm="PORTFOLIO TEKNOLOGI BEBAS">INDEPENDENT TECHNOLOGY PORTFOLIO</span></span><span class="l2" data-en="Exploring ideas through technology, creativity and innovation." data-bm="Meneroka idea melalui teknologi, kreativiti dan inovasi.">Exploring ideas through technology, creativity and innovation.</span></footer>
 </section>
 </main>
 
 <div class="scrim" id="scrim"></div>
 <aside class="panel" id="panel" role="dialog" aria-labelledby="pTitle" tabindex="-1">
- <button class="close" id="pClose" type="button" aria-label="Close project information"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+ <button class="close" id="pClose" type="button" aria-label="Close project information" data-lab-en="Close project information" data-lab-bm="Tutup maklumat projek"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
  <span class="status" id="pStatus"></span>
  <h2 id="pTitle"></h2>
  <p id="pText"></p>
- <dl><dt>Availability</dt><dd id="pAvail"></dd></dl>
+ <dl><dt data-en="Availability" data-bm="Ketersediaan">Availability</dt><dd id="pAvail"></dd></dl>
  <div id="pLink"></div>
- <p class="pnote">Concept only: no live service or operational data, and not a commercial service. Publication clearance is required before any demo goes public. Artwork is AI-generated.</p>
+ <p class="pnote" data-en="Concept only: no live service or operational data, and not a commercial service. Publication clearance is required before any demo goes public. Artwork is AI-generated." data-bm="Konsep sahaja: tiada perkhidmatan aktif atau data operasi, dan bukan perkhidmatan komersial. Kelulusan penerbitan diperlukan sebelum sebarang demo dibuka kepada umum. Karya seni dijana oleh AI.">Concept only: no live service or operational data, and not a commercial service. Publication clearance is required before any demo goes public. Artwork is AI-generated.</p>
 </aside>
+
+<dialog id="palette" aria-label="Search" data-lab-en="Search" data-lab-bm="Cari">
+ <input id="query" type="text" role="combobox" aria-expanded="true" aria-controls="results" autocomplete="off" spellcheck="false">
+ <ul class="results" id="results" role="listbox"></ul>
+ <p class="empty" id="empty" hidden data-en="No matching page." data-bm="Tiada halaman sepadan.">No matching page.</p>
+ <p class="hint" data-en="Up and Down to choose, Enter to open, Esc to close." data-bm="Atas dan Bawah untuk pilih, Enter untuk buka, Esc untuk tutup.">Up and Down to choose, Enter to open, Esc to close.</p>
+</dialog>
 
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),root=document.documentElement;
+/* Language (shares the homepage key) */
+const store={get(){try{return localStorage.getItem('mfrex-lang')}catch{return null}},
+             set(v){try{localStorage.setItem('mfrex-lang',v)}catch{/* storage blocked: choice lasts for this visit */}}};
+let lang=store.get()==='bm'?'bm':'en';
 /* Centralised routes. Set url only when a destination page is verified, published and authorised. */
-const ROUTES={docklink:{url:null,label:'Open Demo'},showcase:{url:null,label:'Explore Project'},lab:{url:null,label:'Enter Innovation Lab'}};
-const C={docklink:['DocKLinK Demo Lite','A future interactive logistics demonstration with synthetic data. Security and publication clearance are pending. No operational system is connected.','Planned · Not active'],
-showcase:['Project Showcase','A curated collection of approved engineering experiments, dashboards and product concepts. Interactive exhibits will appear here in future releases.','Concept · Coming later'],
-lab:['Innovation Lab','A future exploration space for spatial visualization, holographic interfaces and practical engineering research.','Concept · Coming later']};
+const ROUTES={docklink:{url:null,label:{en:'Open Demo',bm:'Buka Demo'}},showcase:{url:null,label:{en:'Explore Project',bm:'Terokai Projek'}},lab:{url:null,label:{en:'Enter Innovation Lab',bm:'Masuk Innovation Lab'}}};
+const C={docklink:['DocKLinK Demo Lite',{en:'A future interactive logistics demonstration with synthetic data. Security and publication clearance are pending. No operational system is connected.',bm:'Demonstrasi logistik interaktif pada masa depan menggunakan data sintetik. Kelulusan keselamatan dan penerbitan masih belum selesai. Tiada sistem yang sedang beroperasi disambungkan.'},{en:'Planned · Not active',bm:'Dirancang · Belum aktif'}],
+showcase:['Project Showcase',{en:'A curated collection of approved engineering experiments, dashboards and product concepts. Interactive exhibits will appear here in future releases.',bm:'Koleksi terpilih eksperimen kejuruteraan, papan pemuka dan konsep produk yang telah diluluskan. Pameran interaktif akan hadir di sini dalam keluaran akan datang.'},{en:'Concept · Coming later',bm:'Konsep · Akan datang'}],
+lab:['Innovation Lab',{en:'A future exploration space for spatial visualization, holographic interfaces and practical engineering research.',bm:'Ruang penerokaan masa depan untuk visualisasi spatial, antara muka holografik dan penyelidikan kejuruteraan praktikal.'},{en:'Concept · Coming later',bm:'Konsep · Akan datang'}]};
+const UI={yes:{en:'A public page is available.',bm:'Halaman awam tersedia.'},no:{en:'Not yet available. No public page has been published.',bm:'Belum tersedia. Tiada halaman awam diterbitkan.'},soon:{en:'Coming Soon',bm:'Akan Datang'}};
 const nodes=$$('.node'),panel=$('#panel'),scrim=$('#scrim'),mobile=matchMedia('(max-width:900px)');
 let cur=null,opener=null;
 function fill(k){
  const [t,d,s]=C[k],r=ROUTES[k];
- $('#pTitle').textContent=t;$('#pText').textContent=d;$('#pStatus').textContent=s;
- $('#pAvail').textContent=r.url?'A public page is available.':'Not yet available. No public page has been published.';
+ $('#pTitle').textContent=t;$('#pText').textContent=d[lang];$('#pStatus').textContent=s[lang];
+ $('#pAvail').textContent=r.url?UI.yes[lang]:UI.no[lang];
  const box=$('#pLink');box.replaceChildren();
- if(r.url){const a=document.createElement('a');a.className='plink';a.href=r.url;a.textContent=r.label;box.append(a)}
- else{const b=document.createElement('button');b.type='button';b.className='plink';b.setAttribute('aria-disabled','true');b.append(r.label+' ');const sm=document.createElement('small');sm.textContent='Coming Soon';b.append(sm);b.addEventListener('click',e=>e.preventDefault());box.append(b)}
+ if(r.url){const a=document.createElement('a');a.className='plink';a.href=r.url;a.textContent=r.label[lang];box.append(a)}
+ else{const b=document.createElement('button');b.type='button';b.className='plink';b.setAttribute('aria-disabled','true');b.append(r.label[lang]+' ');const sm=document.createElement('small');sm.textContent=UI.soon[lang];b.append(sm);b.addEventListener('click',e=>e.preventDefault());box.append(b)}
 }
 function place(node){
  if(mobile.matches){panel.style.left=panel.style.top='';return}
@@ -257,6 +325,71 @@ new ResizeObserver(size).observe(cv);
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)start()}).observe(cv);
 $('.hero').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
 reduce.addEventListener?.('change',()=>{reduce.matches?draw():start()});
+/* UX-01B/C: unified header, search and EN/BM (same behaviour as the homepage) */
+const links=$$('.links>a,#ddbtn'),marker=$('.marker'),dd=$('.dd'),ddbtn=$('#ddbtn'),ddmenu=$('#ddmenu'),bar=$('.bar');
+const dialog=$('#palette'),query=$('#query'),results=$('#results');
+const hashOf=a=>a.hash||a.dataset.hash,labOf=(a,l)=>a.dataset[l]||$('[data-'+l+']',a).dataset[l];
+const TITLE={en:'MFREX | Innovation Playground',bm:'MFREX | Innovation Playground: Ruang Eksperimen'};
+function moveMarker(){marker.style.width=ddbtn.offsetWidth+'px';marker.style.height=ddbtn.offsetHeight+'px';marker.style.transform=`translate(${ddbtn.offsetLeft}px,${ddbtn.offsetTop}px)`}
+function setLanguage(l){
+ lang=l;root.lang=l==='bm'?'ms':'en';
+ $$('[data-en][data-bm]').forEach(e=>e.textContent=e.dataset[l]);
+ $$('[data-lab-en]').forEach(e=>e.setAttribute('aria-label',l==='bm'?e.dataset.labBm:e.dataset.labEn));
+ $$('[data-alt-en]').forEach(e=>e.alt=l==='bm'?e.dataset.altBm:e.dataset.altEn);
+ for(const k of ['en','bm'])$('#'+k).setAttribute('aria-pressed',String(k===l));
+ query.placeholder=l==='bm'?'Pergi ke halaman atau tukar bahasa':'Go to a page or change language';
+ document.title=TITLE[l];store.set(l);moveMarker();if(!ddmenu.hidden)ddPlace();
+ if(dialog.open)renderResults();
+ if(cur){fill(cur);place(opener)}
+}
+$('#en').addEventListener('click',()=>setLanguage('en'));
+$('#bm').addEventListener('click',()=>setLanguage('bm'));
+/* Products disclosure: click/touch/Enter/Space toggle; Escape, outside click and Tab-out close; no hover, no menu role */
+function ddPlace(){const w=ddmenu.offsetWidth,box=ddbtn.offsetParent.clientWidth;ddmenu.style.left=Math.max(0,Math.min(ddbtn.offsetLeft,box-w))+'px';ddmenu.style.top=(ddbtn.offsetTop+ddbtn.offsetHeight+8)+'px'}
+function ddSet(o){ddbtn.setAttribute('aria-expanded',String(o));ddmenu.hidden=!o;if(o)ddPlace()}
+ddbtn.addEventListener('click',()=>ddSet(ddmenu.hidden));
+ddmenu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;ddSet(false);if(a.getAttribute('aria-current')==='page'){e.preventDefault();ddbtn.focus()}});
+dd.addEventListener('focusout',e=>{if(e.relatedTarget&&!dd.contains(e.relatedTarget))ddSet(false)});
+document.addEventListener('click',e=>{if(!ddmenu.hidden&&!dd.contains(e.target))ddSet(false)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddmenu.hidden&&!dialog.open){e.preventDefault();ddSet(false);ddbtn.focus()}});
+addEventListener('resize',()=>{if(!ddmenu.hidden)ddPlace()});
+/* Command palette (same as the homepage; page navigation goes to the homepage routes) */
+let matches=[],selected=0;
+function commands(){
+ return [...links.map(a=>({label:labOf(a,lang),words:labOf(a,'en')+' '+labOf(a,'bm'),run:()=>{location.href='../index.html'+hashOf(a)}})),
+  {label:'Innovation Playground',words:'playground innovation lab eksperimen',run:()=>{}},
+  {label:lang==='en'?'Tukar ke Bahasa Malaysia':'Switch to English',words:'language bahasa english melayu en bm',run:()=>setLanguage(lang==='en'?'bm':'en')}];
+}
+function renderResults(){
+ const q=query.value.trim().toLowerCase();
+ matches=commands().filter(c=>(c.label+' '+c.words).toLowerCase().includes(q));
+ selected=Math.max(0,Math.min(selected,matches.length-1));
+ results.replaceChildren(...matches.map((c,i)=>{
+  const li=document.createElement('li'),b=document.createElement('button');
+  li.setAttribute('role','presentation');
+  b.type='button';b.id='opt'+i;b.tabIndex=-1;b.setAttribute('role','option');
+  b.setAttribute('aria-selected',String(i===selected));b.textContent=c.label;
+  b.addEventListener('click',()=>runCmd(i));li.append(b);return li;
+ }));
+ $('#empty').hidden=matches.length>0;
+ matches.length?query.setAttribute('aria-activedescendant','opt'+selected):query.removeAttribute('aria-activedescendant');
+ $('#opt'+selected)?.scrollIntoView({block:'nearest'});
+}
+function runCmd(i){const c=matches[i];if(!c)return;dialog.close();c.run()}
+function openPalette(){if(dialog.open)return;query.value='';selected=0;renderResults();dialog.showModal()}
+$('#open').addEventListener('click',openPalette);
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+query.addEventListener('input',()=>{selected=0;renderResults()});
+query.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=matches.length||1;selected=(selected+(e.key==='ArrowDown'?1:n-1))%n;renderResults()}
+ else if(e.key==='Enter'){e.preventDefault();runCmd(selected)}
+});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}});
+new ResizeObserver(()=>{root.style.setProperty('--bar',bar.offsetHeight+28+'px');moveMarker()}).observe(bar);
+setLanguage(lang);
+document.fonts?.ready.then(moveMarker);
+setTimeout(()=>marker.classList.add('ready'),300);
 size();start();
 })();
-</script></body></html>
+</script><script src="../assets/audio.js" defer></script>
+</body></html>

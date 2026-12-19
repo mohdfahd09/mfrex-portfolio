@@ -32,8 +32,16 @@ button{cursor:pointer;background:none;border:0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 21px/1 var(--display);letter-spacing:.24em;margin-right:auto;min-height:44px}
 .brand svg{height:48px;width:auto;flex:none;overflow:visible}
 .links{position:relative;display:flex;gap:2px}
-.links a{position:relative;z-index:1;text-decoration:none;padding:10px 17px;font:500 15px/1.3 var(--display);letter-spacing:.02em;color:var(--silver);white-space:nowrap;transition:color .2s}
-.links a:hover,.links a[aria-current=page]{color:#fff}
+.links>a,.ddbtn{position:relative;z-index:1;text-decoration:none;padding:10px 17px;font:500 15px/1.3 var(--display);letter-spacing:.02em;color:var(--silver);white-space:nowrap;transition:color .2s}
+.links>a:hover,.links>a[aria-current=page],.ddbtn:hover,.ddbtn[aria-current=page],.ddbtn[aria-expanded=true]{color:#fff}
+/* UX-01B Products disclosure: one button (text + chevron); menu is a sibling list outside the .links>a rules */
+.dd{display:contents}
+.ddbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ddbtn svg{width:10px;height:10px;flex:none;transition:transform .2s}
+.ddbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddmenu{position:absolute;z-index:5;left:0;top:100%;min-width:232px;margin:0;padding:6px;list-style:none;background:rgba(11,22,40,.97);border:1px solid rgba(192,199,209,.28);border-top-color:rgba(192,199,209,.45);border-radius:4px;box-shadow:0 18px 44px rgba(2,8,20,.55)}
+.ddmenu a{display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font:500 15px/1.3 var(--display);letter-spacing:.02em;color:var(--silver);white-space:nowrap}
+.ddmenu a:hover,.ddmenu a[aria-current=page]{color:#fff;background:rgba(37,99,235,.3)}
 .marker{position:absolute;left:0;top:0;width:0;height:0;background:var(--blue);clip-path:var(--cut);box-shadow:0 0 24px rgba(37,99,235,.6)}
 .marker.ready{transition:transform .5s var(--ease),width .5s var(--ease)}
 .tools{display:flex;gap:8px;align-items:center}
@@ -100,6 +108,8 @@ h2{font-size:clamp(36px,3.9vw,70px)}
 /* Cinematic assembly: the flattened artwork is revealed in clipped pieces of the SAME image; the original <img> returns at the end */
 .asm{position:absolute;display:none;pointer-events:none}
 .page.is-asm .asm{display:block}.page.is-asm .art{opacity:0}
+.page.is-asm.is-asm-end .art{opacity:1;transition:opacity .2s linear}
+@media(min-width:901px) and (min-aspect-ratio:17/10){.page:not(#products).is-asm-end .art{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 30%);mask-image:linear-gradient(90deg,transparent 30%,#000 30%)}}
 .pc,.pi{position:absolute;inset:0}
 .pi{background:var(--src) 0 0/100% 100%;opacity:0;animation-duration:var(--t,900ms);animation-delay:var(--d,0ms);animation-timing-function:var(--ease);animation-fill-mode:both;transform-origin:var(--o,50% 50%)}
 .fx-move{animation-name:amove}.fx-pop{animation-name:apop}.fx-wipe{animation-name:awipe}
@@ -229,7 +239,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   :root{--bar:136px;--gutter:16px}
   .bar{flex-wrap:wrap;gap:8px 16px}
   .links{order:3;width:100%;justify-content:space-between;border-top:1px solid rgba(192,199,209,.16);padding-top:6px}
-  .links a{flex:1;text-align:center;padding-inline:8px}
+  .links>a,.ddbtn{flex:1;text-align:center;padding-inline:8px}
   .index b{display:none}
 }
 @media(min-width:901px) and (max-width:1240px){.copy{width:44%}.portal{width:46%}}
@@ -247,7 +257,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   .search span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
   .search{position:relative;min-width:44px;justify-content:center}
   .links{display:grid;grid-template-columns:repeat(3,1fr)}
-  .links a{font-size:14px;padding:10px 4px}
+  .links>a,.ddbtn{font-size:14px;padding:10px 4px}
   .page{display:block;min-height:0;padding:0 0 44px}
   .stage{position:relative;inset:auto;height:auto;aspect-ratio:4/3;max-height:62svh;margin-top:var(--bar);-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 74%,transparent)}
   .page::before,.light::before{display:none}
@@ -282,7 +292,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
 /* PMO-01 P1: Products on phones - single composited fade of the original artwork instead of clipped-piece assembly */
 @media(max-width:900px){#products.enter .stage{animation:none}#products.is-lite .art{animation:liteIn .7s var(--ease) both}}@keyframes liteIn{from{opacity:0}to{opacity:1}}
 /* PMO-01 P3: compact phone header with 40px nav rows and 44px EN/BM hit areas (variant HG) */
-@media(max-width:600px){.bar{top:8px;padding:6px 8px;gap:4px 12px}.links{gap:0;padding-top:2px}.links a{padding:11px 4px}.lang button{position:relative;min-width:44px}.lang button::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}}
+@media(max-width:600px){.bar{top:8px;padding:6px 8px;gap:4px 12px}.links{gap:0;padding-top:2px}.links>a,.ddbtn{padding:11px 4px}.lang button{position:relative;min-width:44px}.lang button::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}}
 </style>
 </head>
 <body>
@@ -307,14 +317,20 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
 </svg>
 
 <header>
-  <nav class="bar" aria-label="Main navigation">
-    <a class="brand" href="#home" aria-label="MFREX home"><!-- Approved E2 Signature Luxury Clean Edition logo (01_LOGO/03_FINAL), vector paths unchanged --><svg class="brandlogo" viewBox="336 193 867 619" role="img" aria-label="MFREX"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DFE5EE"/></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6DCE6"/><stop offset="1" stop-color="#A7B1C0"/></linearGradient><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78F2"/><stop offset="1" stop-color="#1F4FD6"/></linearGradient></defs><g class="lf1"><path fill="url(#bw)" d="M440 326 564 233V488L440 585ZM968 233 1095 326V586L968 490ZM865 438 947 500V610L788 496Z"/></g><g class="lf2"><path fill="url(#bs)" d="M784 349 947 233V337L848 410ZM585 500 667 436 742 491 585 604Z"/></g><g class="lf3"><path fill="url(#bb)" d="M585 233 844 422 766 480 585 345Z"/></g><path fill="url(#bw)" fill-rule="evenodd" d="M376 661L406 661L453 718.8L500 661L530 661L530 772L500 772L500 706L462.5 752L443.5 752L406 706L406 772L376 772ZM577 661L683 661L683 687L608 687L608 705L661 705L661 731L608 731L608 772L577 772ZM722 661L805.5 661C817.27 661 842 675.44 842 688.5L842 708.5C842 716.25 827.91 729.9 819.5 732L819 735L844 771L832 772L810 772L787 736L752 736L752 772L722 772ZM888 661L993 661L993 687L918 687L918 704L970 704L970 729L918 729L918 746L993 746L993 772L888 772ZM1024 661L1063 661L1093.5 693.5L1124 661L1163 661L1113 715.1L1163 772L1126 772L1093.5 736.8L1061 772L1024 772L1074 715.1ZM752 687L752 710L802.5 710C805.57 710 813 703.44 813 700.5L813 696.5C813 693.1 805.45 687 802.5 687L752 687Z"/></svg></a>
+  <nav class="bar" aria-label="Main navigation" data-lab-en="Main navigation" data-lab-bm="Navigasi utama">
+    <a class="brand" href="#home" aria-label="MFREX home" data-lab-en="MFREX home" data-lab-bm="MFREX laman utama"><!-- Approved E2 Signature Luxury Clean Edition logo (01_LOGO/03_FINAL), vector paths unchanged --><svg class="brandlogo" viewBox="336 193 867 619" role="img" aria-label="MFREX"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DFE5EE"/></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6DCE6"/><stop offset="1" stop-color="#A7B1C0"/></linearGradient><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78F2"/><stop offset="1" stop-color="#1F4FD6"/></linearGradient></defs><g class="lf1"><path fill="url(#bw)" d="M440 326 564 233V488L440 585ZM968 233 1095 326V586L968 490ZM865 438 947 500V610L788 496Z"/></g><g class="lf2"><path fill="url(#bs)" d="M784 349 947 233V337L848 410ZM585 500 667 436 742 491 585 604Z"/></g><g class="lf3"><path fill="url(#bb)" d="M585 233 844 422 766 480 585 345Z"/></g><path fill="url(#bw)" fill-rule="evenodd" d="M376 661L406 661L453 718.8L500 661L530 661L530 772L500 772L500 706L462.5 752L443.5 752L406 706L406 772L376 772ZM577 661L683 661L683 687L608 687L608 705L661 705L661 731L608 731L608 772L577 772ZM722 661L805.5 661C817.27 661 842 675.44 842 688.5L842 708.5C842 716.25 827.91 729.9 819.5 732L819 735L844 771L832 772L810 772L787 736L752 736L752 772L722 772ZM888 661L993 661L993 687L918 687L918 704L970 704L970 729L918 729L918 746L993 746L993 772L888 772ZM1024 661L1063 661L1093.5 693.5L1124 661L1163 661L1113 715.1L1163 772L1126 772L1093.5 736.8L1061 772L1024 772L1074 715.1ZM752 687L752 710L802.5 710C805.57 710 813 703.44 813 700.5L813 696.5C813 693.1 805.45 687 802.5 687L752 687Z"/></svg></a>
     <div class="links">
       <span class="marker" aria-hidden="true"></span>
       <a href="#home" data-en="Home" data-bm="Utama">Home</a>
       <a href="#about" data-en="About" data-bm="Tentang">About</a>
       <a href="#technology" data-en="Technology" data-bm="Teknologi">Technology</a>
-      <a href="#products" data-en="Products" data-bm="Produk">Products</a>
+      <div class="dd">
+        <button type="button" class="ddbtn" id="ddbtn" data-hash="#products" aria-expanded="false" aria-controls="ddmenu"><span data-en="Products" data-bm="Produk">Products</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+        <ul class="ddmenu" id="ddmenu" hidden>
+          <li><a href="#products" data-en="Products Overview" data-bm="Gambaran Produk">Products Overview</a></li>
+          <li><a href="playground/index.html" data-en="Innovation Playground" data-bm="Innovation Playground">Innovation Playground</a></li>
+        </ul>
+      </div>
       <a href="#spatial" data-en="Spatial" data-bm="Spatial">Spatial</a>
       <a href="#innovation" data-en="Innovation" data-bm="Inovasi">Innovation</a>
     </div>
@@ -323,7 +339,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg>
         <span data-en="Search" data-bm="Cari">Search</span><kbd>Ctrl K</kbd>
       </button>
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="Language" data-lab-en="Language" data-lab-bm="Bahasa">
         <button type="button" id="en" lang="en" aria-pressed="true">EN</button>
         <button type="button" id="bm" lang="ms" aria-pressed="false">BM</button>
       </div>
@@ -344,12 +360,12 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
     <p data-en="Turning complex operational challenges into thoughtful digital solutions, with human creativity and AI-assisted engineering." data-bm="Menangani cabaran operasi yang kompleks melalui penyelesaian digital, kreativiti manusia dan kejuruteraan berbantu AI.">Turning complex operational challenges into thoughtful digital solutions, with human creativity and AI-assisted engineering.</p>
     <div class="actions">
       <a class="cta" href="#products"><span data-en="Explore our concepts" data-bm="Terokai konsep kami">Explore our concepts</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
-      <a class="cta ghost" href="#innovation"><span data-en="Innovation Playground" data-bm="Innovation Playground">Innovation Playground</span></a>
+      <a class="cta ghost" href="playground/index.html"><span data-en="Innovation Playground" data-bm="Innovation Playground">Innovation Playground</span></a>
     </div>
     <ul class="chips" aria-label="Status">
       <li><b id="nDev">1</b> <span data-en="in development" data-bm="dalam pembangunan">in development</span></li>
       <li><b id="nProp">5</b> <span data-en="proposed" data-bm="dicadangkan">proposed</span></li>
-      <li data-en="No live services" data-bm="Tiada perkhidmatan langsung">No live services</li>
+      <li data-en="No live services" data-bm="Tiada perkhidmatan aktif">No live services</li>
     </ul>
   </div>
 </section>
@@ -362,7 +378,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   <div class="copy">
     <div class="eyebrow" data-en="02 / ABOUT MFREX" data-bm="02 / TENTANG MFREX">02 / ABOUT MFREX</div>
     <h2 data-en="Built with clarity and purpose." data-bm="Dibina dengan jelas dan berfokus.">Built with clarity and purpose.</h2>
-    <p data-en="MFREX is an independent personal technology portfolio exploring practical engineering, automation and operational intelligence. It is not a live commercial service." data-bm="MFREX ialah portfolio teknologi peribadi bebas yang meneroka kejuruteraan praktikal, automasi dan inteligensi operasi. Ia bukan perkhidmatan komersial langsung.">MFREX is an independent personal technology portfolio exploring practical engineering, automation and operational intelligence. It is not a live commercial service.</p>
+    <p data-en="MFREX is an independent personal technology portfolio exploring practical engineering, automation and operational intelligence. It is not a live commercial service." data-bm="MFREX ialah portfolio teknologi peribadi bebas yang meneroka kejuruteraan praktikal, automasi dan inteligensi operasi. Ia bukan perkhidmatan komersial yang aktif.">MFREX is an independent personal technology portfolio exploring practical engineering, automation and operational intelligence. It is not a live commercial service.</p>
   </div>
 </section>
 
@@ -374,7 +390,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   <div class="copy">
     <div class="eyebrow" data-en="03 / INTELLIGENCE IN MOTION" data-bm="03 / INTELIGENSI DALAM GERAKAN">03 / INTELLIGENCE IN MOTION</div>
     <h2 data-en="See operations differently." data-bm="Lihat operasi dari perspektif baharu.">See operations differently.</h2>
-    <p data-en="Explore concepts for operational visibility, analytics and intelligent decision support. All dashboard figures are simulated; the artwork is not a live application." data-bm="Terokai konsep pemantauan operasi, analitik dan sokongan keputusan pintar. Semua angka adalah simulasi; visual ini bukan aplikasi langsung.">Explore concepts for operational visibility, analytics and intelligent decision support. All dashboard figures are simulated; the artwork is not a live application.</p>
+    <p data-en="Concepts for operational visibility, analytics and intelligent decision support. All dashboard figures are simulated; the artwork is not a live application." data-bm="Konsep pemantauan operasi, analitik dan sokongan keputusan pintar. Semua angka ialah simulasi; visual ini bukan aplikasi sebenar.">Concepts for operational visibility, analytics and intelligent decision support. All dashboard figures are simulated; the artwork is not a live application.</p>
     <a class="cta" href="#products"><span data-en="Explore portfolio" data-bm="Terokai portfolio">Explore portfolio</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
   </div>
 </section>
@@ -398,7 +414,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
       </div>
     </div>
     <div class="grid" role="group" aria-label="Projects" data-lab-en="Projects" data-lab-bm="Projek">
-      <button type="button" class="card lead" data-id="docklink" data-status="dev" aria-pressed="true" data-img="docklink" data-note-en="Playground concept: a future demonstration with synthetic data. Security and publication clearance are pending; no operational system is connected." data-note-bm="Konsep Playground: demonstrasi masa hadapan dengan data sintetik. Kelulusan keselamatan dan penerbitan belum selesai; tiada sistem operasi disambungkan."><svg aria-hidden="true"><use href="#g-docklink"/></svg><div class="tag" data-en="Development / not production-ready" data-bm="Pembangunan / belum sedia produksi">Development / not production-ready</div><h3>DocKLinK / MFREX Logistics</h3><p data-en="Maritime logistics and booking workflows." data-bm="Logistik maritim dan aliran tempahan.">Maritime logistics and booking workflows.</p></button>
+      <button type="button" class="card lead" data-id="docklink" data-status="dev" aria-pressed="true" data-img="docklink" data-note-en="Playground concept: a future demonstration with synthetic data. Security and publication clearance are pending; no operational system is connected." data-note-bm="Konsep Playground: demonstrasi masa hadapan dengan data sintetik. Kelulusan keselamatan dan penerbitan belum selesai; tiada sistem yang sedang beroperasi disambungkan."><svg aria-hidden="true"><use href="#g-docklink"/></svg><div class="tag" data-en="Development / not production-ready" data-bm="Pembangunan / belum sedia produksi">Development / not production-ready</div><h3>DocKLinK / MFREX Logistics</h3><p data-en="Maritime logistics and booking workflows." data-bm="Logistik maritim dan aliran tempahan.">Maritime logistics and booking workflows.</p></button>
       <button type="button" class="card" data-id="genesis" data-status="proposed" aria-pressed="false"><svg aria-hidden="true"><use href="#g-genesis"/></svg><div class="tag" data-en="Proposed" data-bm="Cadangan">Proposed</div><h3>MFREX Genesis</h3><p data-en="Intelligent document automation." data-bm="Automasi dokumen pintar.">Intelligent document automation.</p></button>
       <button type="button" class="card" data-id="spatial" data-status="proposed" aria-pressed="false"><svg aria-hidden="true"><use href="#g-spatial"/></svg><div class="tag" data-en="Proposed" data-bm="Cadangan">Proposed</div><h3>MFREX Spatial</h3><p data-en="Cargo layout and spatial visualization." data-bm="Susun atur kargo dan visualisasi spatial.">Cargo layout and spatial visualization.</p></button>
       <button type="button" class="card" data-id="vision" data-status="proposed" aria-pressed="false"><svg aria-hidden="true"><use href="#g-vision"/></svg><div class="tag" data-en="Proposed" data-bm="Cadangan">Proposed</div><h3>MFREX Vision</h3><p data-en="Operational analytics and dashboards." data-bm="Analitik operasi dan papan pemuka.">Operational analytics and dashboards.</p></button>
@@ -422,7 +438,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
     </aside>
     <div class="entry">
       <a class="cta" id="pg" href="playground/index.html"><span data-en="Open Playground preview" data-bm="Buka pratonton Playground">Open Playground preview</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
-      <p class="note" data-en="Concept preview. No live services or operational data." data-bm="Pratonton konsep. Tiada perkhidmatan langsung atau data operasi.">Concept preview. No live services or operational data.</p>
+      <p class="note" data-en="Concept preview. No live services or operational data." data-bm="Pratonton konsep. Tiada perkhidmatan aktif atau data operasi.">Concept preview. No live services or operational data.</p>
       <a class="mini" href="playground/index.html" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" decoding="async" src="assets/lab_640.jpg" width="640" height="427"><span>Innovation Playground<small data-en="Approved design · concept illustrations" data-bm="Reka bentuk diluluskan · ilustrasi konsep">Approved design · concept illustrations</small></span></a>
     </div>
   </div>
@@ -436,7 +452,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   <div class="copy">
     <div class="eyebrow" data-en="05 / SPATIAL ENGINEERING" data-bm="05 / KEJURUTERAAN SPATIAL">05 / SPATIAL ENGINEERING</div>
     <h2 data-en="Make complexity visible." data-bm="Visualisasikan kerumitan.">Make complexity visible.</h2>
-    <p data-en="Explore maritime logistics, cargo planning and spatial visualization through conceptual 2D and 3D experiences. The port illustrated is fictional." data-bm="Terokai logistik maritim, perancangan kargo dan visualisasi spatial melalui konsep 2D dan 3D. Pelabuhan dalam ilustrasi adalah rekaan.">Explore maritime logistics, cargo planning and spatial visualization through conceptual 2D and 3D experiences. The port illustrated is fictional.</p>
+    <p data-en="Maritime logistics, cargo planning and spatial visualization, presented as conceptual 2D and 3D experiences. The port illustrated is fictional." data-bm="Logistik maritim, perancangan kargo, dan visualisasi ruang dipersembahkan melalui pengalaman konsep 2D dan 3D. Pelabuhan yang dipaparkan dalam ilustrasi ini adalah rekaan semata-mata.">Maritime logistics, cargo planning and spatial visualization, presented as conceptual 2D and 3D experiences. The port illustrated is fictional.</p>
   </div>
 </section>
 
@@ -448,7 +464,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   <div class="copy">
     <div class="eyebrow" data-en="06 / INNOVATION" data-bm="06 / INOVASI">06 / INNOVATION</div>
     <h2 data-en="Ideas into practical progress." data-bm="Idea menjadi kemajuan praktikal.">Ideas into practical progress.</h2>
-    <p data-en="Start small, demonstrate capabilities safely, learn from feedback and develop with purpose. Commercial offerings are a future possibility, not an existing service." data-bm="Bermula secara kecil, demonstrasi keupayaan dengan selamat, belajar daripada maklum balas dan membangun dengan tujuan. Penawaran komersial ialah kemungkinan masa hadapan, bukan perkhidmatan sedia ada.">Start small, demonstrate capabilities safely, learn from feedback and develop with purpose. Commercial offerings are a future possibility, not an existing service.</p>
+    <p data-en="Start small, demonstrate capabilities safely, learn from feedback and develop with purpose. Commercial offerings are a future possibility, not an existing service." data-bm="Mulakan secara kecil-kecilan, buktikan keupayaan dengan selamat, pelajari daripada maklum balas, dan terus membangunkan penyelesaian dengan matlamat yang jelas. Tawaran komersial mungkin tersedia pada masa hadapan, namun bukan sebagai perkhidmatan yang sedia ada buat masa ini.">Start small, demonstrate capabilities safely, learn from feedback and develop with purpose. Commercial offerings are a future possibility, not an existing service.</p>
   </div>
 
 </section>
@@ -459,7 +475,7 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   <nav class="index" aria-label="Sections"></nav>
   <div class="legal">
     <span data-en="INDEPENDENT TECHNOLOGY PORTFOLIO • CONCEPTS &amp; DEMONSTRATIONS" data-bm="PORTFOLIO TEKNOLOGI BEBAS • KONSEP &amp; DEMONSTRASI">INDEPENDENT TECHNOLOGY PORTFOLIO • CONCEPTS &amp; DEMONSTRATIONS</span>
-    <span data-en="MFREX • Concepts and demonstrations. No live services or operational data." data-bm="MFREX • Konsep dan demonstrasi. Tiada perkhidmatan langsung atau data operasi.">MFREX • Concepts and demonstrations. No live services or operational data.</span>
+    <span data-en="MFREX • Concepts and demonstrations. No live services or operational data." data-bm="MFREX • Konsep dan demonstrasi. Tiada perkhidmatan aktif atau data operasi.">MFREX • Concepts and demonstrations. No live services or operational data.</span>
     <span data-en="Visuals generated with Microsoft Copilot." data-bm="Visual dijana dengan Microsoft Copilot.">Visuals generated with Microsoft Copilot.</span>
   </div>
   <!-- Visuals generated with Microsoft Copilot. Project imagery: concept illustrations (generated with AI). Scene art is vector. -->
@@ -477,16 +493,18 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement;
 const pages=$$('main > section[id]'), ids=pages.map(p=>p.id);
-const links=$$('.links a'), index=$('.index'), marker=$('.marker');
+const links=$$('.links>a,#ddbtn'), index=$('.index'), marker=$('.marker');
+const hashOf=a=>a.hash||a.dataset.hash, labOf=(a,l)=>a.dataset[l]||$('[data-'+l+']',a).dataset[l];
 const dialog=$('#palette'), query=$('#query'), results=$('#results');
+const dd=$('.dd'), ddbtn=$('#ddbtn'), ddmenu=$('#ddmenu');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let lang='en', current=null, previewRoute=null, selected=0;
 
 /* Section index (replaces the thumbnail rail: no duplicate image loads) */
 index.append(...links.map((link,i)=>{
   const a=document.createElement('a'), n=document.createElement('b'), label=document.createElement('span'), bar=document.createElement('i');
-  a.href=link.getAttribute('href'); n.textContent='0'+(i+1);
-  label.dataset.en=link.dataset.en; label.dataset.bm=link.dataset.bm;
+  a.href=hashOf(link); n.textContent='0'+(i+1);
+  label.dataset.en=labOf(link,'en'); label.dataset.bm=labOf(link,'bm');
   bar.setAttribute('aria-hidden','true'); a.append(n,label,bar); return a;
 }));
 
@@ -538,7 +556,11 @@ const SEQ={
   [752,146,1020,425,200],[1082,56,1258,238,400],[1165,214,1436,502,550],[980,398,1122,532,750],[708,498,892,640,900],[1090,534,1340,735,1050],[633,314,734,406,1200],
   [830,446,880,494,1350],[915,611,1003,684,1450],[1010,249,1074,339,1550]].map(c=>({p:Rc(c[0],c[1],c[2],c[3]),fx:'pop',s:.9,y:3,d:c[4],t:800}))}
 };
+/* Alternate (B) delays per piece, same index order as SEQ[id].p. A = SEQ as authored. Visits alternate A,B,A... (memory only). */
+const ALT={home:[1650,600,150,300,450,650,800],about:[750,500,300,1300,1250,500],products:[1400,1200,1000,800,600,200],
+ spatial:[1300,600,300,1000,1700,1800,1850,0],innovation:[650,1250,1550,1100,350,1400,200,500,800,950]}, visits={};
 const asmTimers={};
+function cancelAsm(id){const t=asmTimers[id],p=$('#'+id); if(t&&typeof t==='object'){clearTimeout(t.a);clearTimeout(t.b);asmTimers[id]=null} if(p)p.classList.remove('is-asm','is-asm-end')}
 function place(page){
   const layer=$('.art-layer',page), img=$('.art',layer), box=$('.asm',layer); if(!box)return;
   const ib=img.getBoundingClientRect(), lb=layer.getBoundingClientRect(), sc=Math.max(ib.width/W,ib.height/H), w=W*sc, h=H*sc;
@@ -548,7 +570,7 @@ function place(page){
 }
 addEventListener('resize',()=>{const p=$('.page.is-asm');if(p)place(p)});
 function assemble(id){
-  const page=$('#'+id), seq=SEQ[id]; clearTimeout(asmTimers[id]); page.classList.remove('is-asm');
+  const page=$('#'+id), seq=SEQ[id]; clearTimeout(asmTimers[id]); cancelAsm(id);
   if(!seq||reduce.matches)return;
   if(id==='products'&&matchMedia('(max-width:900px)').matches){page.classList.add('is-lite');asmTimers[id]=setTimeout(()=>page.classList.remove('is-lite'),800);return}
   const layer=$('.art-layer',page), img=$('.art',layer); let box=$('.asm',layer);
@@ -572,8 +594,11 @@ function assemble(id){
       mk('',o.fx,v,'polygon('+o.p.map(q=>X(q[0])+' '+Y(q[1])).join(',')+')');
     });
   }
+  const alt=ALT[id]&&(visits[id]=(visits[id]||0)+1)%2===0?ALT[id]:null; box.dataset.v=alt?'B':'A';
+  $$('.pc:not(.bg) .pi',box).forEach((pi,i)=>pi.style.setProperty('--d',(alt?alt[i]:seq.p[i].d)+'ms'));
   place(page); void box.offsetWidth; page.classList.add('is-asm');
-  asmTimers[id]=setTimeout(()=>page.classList.remove('is-asm'),seq.ms+150);
+  const T=asmTimers[id]={};
+  T.a=setTimeout(()=>{page.classList.add('is-asm-end');T.b=setTimeout(()=>{page.classList.remove('is-asm','is-asm-end');asmTimers[id]=null},220)},seq.ms);
 }
 
 /* Language */
@@ -585,14 +610,14 @@ function setLanguage(l){
   $$('[data-lab-en]').forEach(e=>e.setAttribute('aria-label',l==='bm'?e.dataset.labBm:e.dataset.labEn));
   for(const k of ['en','bm'])$('#'+k).setAttribute('aria-pressed',String(k===l));
   query.placeholder=l==='bm'?'Pergi ke halaman atau tukar bahasa':'Go to a page or change language';
-  store.set(l); title(); moveMarker(); renderInspector();
+  store.set(l); title(); moveMarker(); renderInspector(); if(!ddmenu.hidden)ddPlace();
 }
 function title(){
-  const link=links.find(a=>a.hash==='#'+current);
-  if(link)document.title=link.dataset[lang]+' | MFREX';
+  const link=links.find(a=>hashOf(a)==='#'+current);
+  if(link)document.title=labOf(link,lang)+' | MFREX';
 }
 function moveMarker(){
-  const a=links.find(a=>a.hash==='#'+current); if(!a)return;
+  const a=links.find(a=>hashOf(a)==='#'+current); if(!a)return;
   marker.style.width=a.offsetWidth+'px'; marker.style.height=a.offsetHeight+'px';
   marker.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
 }
@@ -602,9 +627,11 @@ function route(){
   let id=previewRoute||location.hash.slice(1);
   if(!ids.includes(id))id='home';
   if(id===current)return;
+  if(current)cancelAsm(current);
   current=id;
   pages.forEach(p=>{p.hidden=p.id!==id;p.classList.toggle('enter',p.id===id)});
-  $$('.links a,.index a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $$('.links>a,#ddbtn,.index a').forEach(a=>hashOf(a)==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $$('a[href="#'+id+'"]',ddmenu).forEach(a=>a.setAttribute('aria-current','page')); $$('a',ddmenu).forEach(a=>{if(a.hash!=='#'+id)a.removeAttribute('aria-current')});
   title(); moveMarker(); window.scrollTo({top:0,behavior:'instant'}); assemble(id);
 }
 function go(id){
@@ -668,9 +695,24 @@ $$('.filters button').forEach(b=>b.addEventListener('click',()=>{
   if(sel.hidden&&first)choose(first,true);
 }));
 
+/* Products disclosure (UX-01B): click/touch/Enter/Space toggle, Escape and outside click close, Tab out closes; no hover, no menu role */
+function ddPlace(){
+  const w=ddmenu.offsetWidth, box=ddbtn.offsetParent.clientWidth;
+  ddmenu.style.left=Math.max(0,Math.min(ddbtn.offsetLeft,box-w))+'px';
+  ddmenu.style.top=(ddbtn.offsetTop+ddbtn.offsetHeight+8)+'px';
+}
+function ddSet(open){ddbtn.setAttribute('aria-expanded',String(open));ddmenu.hidden=!open;if(open)ddPlace()}
+ddbtn.addEventListener('click',()=>ddSet(ddmenu.hidden));
+ddmenu.addEventListener('click',e=>{if(e.target.closest('a'))ddSet(false)});
+dd.addEventListener('focusout',e=>{if(e.relatedTarget&&!dd.contains(e.relatedTarget))ddSet(false)});
+document.addEventListener('click',e=>{if(!ddmenu.hidden&&!dd.contains(e.target))ddSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddmenu.hidden&&!dialog.open){e.preventDefault();ddSet(false);ddbtn.focus()}});
+addEventListener('resize',()=>{if(!ddmenu.hidden)ddPlace()});
+
 /* Command palette (unchanged) */
 function commands(){
-  return [...links.map(a=>({label:a.dataset[lang],words:a.dataset.en+' '+a.dataset.bm,run:()=>go(a.hash.slice(1))})),
+  return [...links.map(a=>({label:labOf(a,lang),words:labOf(a,'en')+' '+labOf(a,'bm'),run:()=>go(hashOf(a).slice(1))})),
+    {label:'Innovation Playground',words:'playground innovation lab eksperimen',run:()=>{location.href='playground/index.html'}},
     {label:lang==='en'?'Tukar ke Bahasa Malaysia':'Switch to English',words:'language bahasa english melayu en bm',run:()=>setLanguage(lang==='en'?'bm':'en')}];
 }
 let matches=[];
@@ -727,5 +769,6 @@ document.fonts?.ready.then(moveMarker);
 setTimeout(()=>marker.classList.add('ready'),300);
 })();
 </script>
+<script src="assets/audio.js" defer></script>
 </body>
 </html>

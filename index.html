@@ -126,9 +126,15 @@ h2{font-size:clamp(36px,3.9vw,70px)}
 .portal figcaption{margin-top:30px;font:600 14px var(--display);letter-spacing:.06em;color:var(--navy)}
 .portal figcaption span{display:block;font:14px var(--body);letter-spacing:0;color:#2C3A52}
 
-.dock{position:fixed;z-index:90;left:var(--gutter);right:var(--gutter);bottom:10px}
+.dock{position:fixed;z-index:90;left:var(--gutter);right:var(--gutter);bottom:8px}
 .dock::before{content:"";position:absolute;inset:-48px calc(-1*var(--gutter)) -10px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(11,22,40,.9) 62%)}
-.legal{display:flex;justify-content:space-between;gap:16px;padding-top:6px;font-size:11px;line-height:1.5;color:var(--silver);text-shadow:0 1px 6px #000}
+.legal{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:4px;font-size:11.5px;line-height:1.5;color:rgba(192,199,209,.85);text-shadow:0 1px 6px #000}
+.legal .l1{font:500 11px/1.6 var(--display);letter-spacing:.16em}
+.legal .l1 b{font-weight:600;color:var(--silver)}
+.legal .l2{text-align:right;max-width:34ch}
+.disc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:3px;font-size:10.5px;line-height:1.4;color:rgba(192,199,209,.8);text-shadow:0 1px 6px #000}
+.disc .ai{font-size:10px;color:rgba(192,199,209,.72)}
+.disc i{width:1px;height:10px;background:rgba(192,199,209,.38);flex:none}
 
 /* Command palette */
 dialog{width:min(560px,calc(100vw - 32px));padding:0;margin-top:14vh;color:var(--white);background:#101F38;border:1px solid rgba(192,199,209,.35);box-shadow:0 30px 80px #000a}
@@ -206,11 +212,15 @@ dialog input{width:100%;min-height:58px;padding:0 20px;background:transparent;bo
   #products::before{display:block;background:rgba(11,22,40,.88)}
   .portal{position:relative;right:auto;top:auto;width:calc(100% - 44px);margin:28px 22px 0;transform:none}
   .light .copy{margin-top:8px}
-  .dock{position:static;padding:18px 16px 24px;margin:0}
+  .dock{position:static;padding:14px 22px 20px;margin:0}
   .dock::before{display:none}
-  .legal{flex-direction:column;gap:4px;padding-top:14px}
+  .legal{flex-direction:column;align-items:flex-start;gap:4px;padding-top:0}
+  .legal .l2{text-align:left;max-width:none}
 }
 @media(max-width:900px){.art-layer{inset:0}.art-layer>.art{position:absolute}}
+@media(min-width:901px){.dock{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding-top:4px}.legal{display:contents}.legal .l1{grid-row:1/3;align-self:end}.legal .l2{grid-column:2;grid-row:1;justify-self:end;max-width:none}.disc{grid-column:2;grid-row:2;justify-self:end;margin-top:0}}
+@media(min-width:901px) and (max-height:800px){html:not(.pg-on) .dock{position:static;padding:12px var(--gutter) 14px}html:not(.pg-on) .dock::before{display:none}}
+@media(max-width:600px){.disc{flex-direction:column;align-items:flex-start;gap:2px}.disc i{display:none}}
 @media(max-width:480px){.cta{padding:0 24px}}
 @media(min-width:901px) and (max-height:760px){
   :root{--dock:84px}
@@ -649,11 +659,10 @@ html.sp-lock{overflow:hidden;overscroll-behavior:none}
 #main:focus{outline:0}
 #playground h1,#playground h2,#playground h3{font-family:var(--display);font-weight:600;font-stretch:90%;line-height:1.03;letter-spacing:-.015em;margin:22px 0;text-wrap:balance;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--white)}
 #playground h1{font-size:clamp(42px,4.8vw,88px);margin:20px 0}
-html.pg-on .dock{display:none}
 #playground .pg-eyebrow{display:flex;align-items:center;gap:14px;font:600 13px/1.4 var(--display);letter-spacing:.2em;color:var(--blue-hi);text-transform:uppercase}
 #playground .pg-eyebrow:before{content:"";width:30px;height:8px;background:var(--blue);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);flex:none}
 #playground .pg-lead{font-size:clamp(16px,1.15vw,20px);color:var(--silver);max-width:48ch;margin:0}
-#playground .pg-hero{position:relative;isolation:isolate;min-height:max(100dvh,620px);display:flex;flex-direction:column;align-items:stretch;padding:calc(var(--bar) + 16px) var(--gutter) 50px;overflow:hidden}
+#playground .pg-hero{position:relative;isolation:isolate;min-height:max(100dvh,620px);display:flex;flex-direction:column;align-items:stretch;padding:calc(var(--bar) + 16px) var(--gutter) 74px;overflow:hidden}
 #playground .pg-stage{position:absolute;inset:0;z-index:-1}
 #playground #pg-terrain{position:absolute;inset:0;width:100%;height:100%;display:block}
 #playground .pg-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--navy) 0,rgba(11,22,40,.88) 28%,rgba(11,22,40,.25) 55%,rgba(11,22,40,0) 70%),linear-gradient(180deg,rgba(11,22,40,.7),rgba(11,22,40,0) 20%,rgba(11,22,40,0) 78%,var(--navy))}
@@ -729,10 +738,6 @@ html.pg-on .dock{display:none}
 #playground .pg-mini b{grid-row:1/3;display:grid;place-items:center;width:32px;height:28px;background:var(--blue);font:600 13px var(--display);clip-path:var(--cut)}
 #playground .pg-mini h3{font:600 11.5px/1.25 var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--white)}
 #playground .pg-mini p{margin:0;font-size:12.5px;line-height:1.4;color:var(--silver)}
-#playground .pg-legal{position:absolute;left:var(--gutter);right:var(--gutter);bottom:12px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font-size:11.5px;line-height:1.5;color:rgba(192,199,209,.85);text-shadow:0 1px 6px #000}
-#playground .pg-legal .pg-l1{font:500 11px/1.6 var(--display);letter-spacing:.16em}
-#playground .pg-legal .pg-l1 b{font-weight:600;color:var(--silver)}
-#playground .pg-legal .pg-l2{text-align:right;max-width:34ch}
 @media(min-width:901px) and (min-height:640px){html.pg-on,html.pg-on body{height:100%;overflow:hidden}}
 @media(min-width:901px) and (min-height:640px){#playground .pg-hero{height:100dvh;min-height:0}}
 @media(min-width:901px) and (max-width:1240px){#playground .pg-copy{width:52%}}
@@ -782,8 +787,6 @@ html.pg-on .dock{display:none}
 @media(max-width:900px){#playground .pg-appr{margin:6px 16px 0;grid-template-columns:1fr;padding:14px 16px}}
 @media(max-width:900px){#playground .pg-mini{grid-template-columns:1fr;gap:12px}}
 @media(max-width:900px){#playground .pg-mini li{padding:0;border-left:0}}
-@media(max-width:900px){#playground .pg-legal{position:static;padding:26px 22px 0;flex-direction:column;align-items:flex-start;gap:8px}}
-@media(max-width:900px){#playground .pg-legal .pg-l2{text-align:left;max-width:none}}
 @media(prefers-reduced-motion:reduce){#playground .pg-oh,#playground .pg-os i{opacity:0}}
 
 </style>
@@ -1099,16 +1102,18 @@ html.pg-on .dock{display:none}
    <li><b>04</b><h3 data-en="Develop with Purpose" data-bm="Membangun dengan Matlamat">Develop with Purpose</h3><p data-en="Only proven ideas move forward." data-bm="Hanya idea yang terbukti diteruskan.">Only proven ideas move forward.</p></li>
   </ol>
  </section>
- <footer class="pg-legal"><span class="pg-l1"><b>MFREX © 2026</b><br><span data-en="INDEPENDENT TECHNOLOGY PORTFOLIO" data-bm="PORTFOLIO TEKNOLOGI BEBAS">INDEPENDENT TECHNOLOGY PORTFOLIO</span></span><span class="pg-l2" data-en="Exploring ideas through technology, creativity and innovation." data-bm="Meneroka idea melalui teknologi, kreativiti dan inovasi.">Exploring ideas through technology, creativity and innovation.</span></footer>
 </div>
 </section>
 </main>
 
 <footer class="dock">
   <div class="legal">
-    <span data-en="INDEPENDENT TECHNOLOGY PORTFOLIO • CONCEPTS &amp; DEMONSTRATIONS" data-bm="PORTFOLIO TEKNOLOGI BEBAS • KONSEP &amp; DEMONSTRASI">INDEPENDENT TECHNOLOGY PORTFOLIO • CONCEPTS &amp; DEMONSTRATIONS</span>
-    <span data-en="MFREX • Concepts and demonstrations. No live services or operational data." data-bm="MFREX • Konsep dan demonstrasi. Tiada perkhidmatan aktif atau data operasi.">MFREX • Concepts and demonstrations. No live services or operational data.</span>
-    <span data-en="Visuals generated with Microsoft Copilot." data-bm="Visual dijana dengan Microsoft Copilot.">Visuals generated with Microsoft Copilot.</span>
+    <span class="l1"><b>MFREX © 2026</b><br><span data-en="INDEPENDENT TECHNOLOGY PORTFOLIO" data-bm="PORTFOLIO TEKNOLOGI BEBAS">INDEPENDENT TECHNOLOGY PORTFOLIO</span></span>
+    <span class="l2" data-en="Exploring ideas through technology, creativity and innovation." data-bm="Meneroka idea melalui teknologi, kreativiti dan inovasi.">Exploring ideas through technology, creativity and innovation.</span>
+  </div>
+  <div class="disc">
+    <span data-en="Concepts and demonstrations. No live services or operational data." data-bm="Konsep dan demonstrasi. Tiada perkhidmatan aktif atau data operasi.">Concepts and demonstrations. No live services or operational data.</span><i aria-hidden="true"></i>
+    <span class="ai" data-en="Visuals generated with Microsoft Copilot." data-bm="Visual dijana dengan Microsoft Copilot.">Visuals generated with Microsoft Copilot.</span>
   </div>
   <!-- Visuals generated with Microsoft Copilot. Project imagery: concept illustrations (generated with AI). Scene art is vector. -->
 </footer>
@@ -1186,7 +1191,7 @@ function place(i){
  if(pz.offsetParent)hard.push(inf(rc(pz),4));
  $$('.pg-orb').forEach((b,k)=>{if(k!==i)hard.push(inf(rc(b),7))});
  const trc=e=>{const g=document.createRange();g.selectNodeContents(e);const b=g.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom]};
- [...$$('.pg-copy>*')].filter(e=>e.offsetParent).forEach(e=>hard.push(inf(trc(e),2)));[$('.pg-appr'),$('.pg-legal')].filter(e=>e&&e.offsetParent).forEach(e=>hard.push(inf(rc(e),2)));const soft=[];
+ [...$$('.pg-copy>*')].filter(e=>e.offsetParent).forEach(e=>hard.push(inf(trc(e),2)));[$('.pg-appr'),$('.dock')].filter(e=>e&&e.getClientRects().length).forEach(e=>hard.push(inf(rc(e),2)));const soft=[];
  const hit=(r,o)=>{const a=Math.min(r[2],o[2])-Math.max(r[0],o[0]),b=Math.min(r[3],o[3])-Math.max(r[1],o[1]);return a>0&&b>0?a*b:0};
  const sides=['sa','sb','sr','sl'];
  let best=null;for(const pw0 of PWS){pw=pw0;pop.style.setProperty('--pw',pw+'px');ph=pop.offsetHeight;
